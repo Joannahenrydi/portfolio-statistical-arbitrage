@@ -6,7 +6,7 @@ v13 was rejected and v14 is blocked pending point-in-time fundamentals.
 
 ## Key Findings
 
-- On the v13 development sample, net Sharpe was **−0.141** for exact neutrality and **−0.354** for soft factor penalties.
+- On the v13 development sample, net Sharpe was **−0.141** for exact neutrality and **−0.652** for soft factor penalties (gross Sharpe **−0.354**). See the [source evaluation CSV](reports/stat_arb_v13_soft/evaluation.csv).
 - The corrected incremental cost gate admitted **zero trades**. v13 was rejected. v14 awaits point-in-time fundamental data.
 
 ## Research Question
@@ -31,7 +31,7 @@ Compare exact neutrality, soft factor penalties and an incremental cost gate.
 
 ## Results
 
-Net development Sharpe was −0.141 for exact neutrality and −0.354 for soft penalties. The incremental gate admitted zero trades.
+Net development Sharpe was −0.141 for exact neutrality and −0.652 for soft penalties (gross Sharpe −0.354). The incremental gate admitted zero trades.
 
 ## Validation
 
