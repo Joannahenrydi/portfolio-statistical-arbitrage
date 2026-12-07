@@ -9,6 +9,14 @@ v13 was rejected and v14 is blocked pending point-in-time fundamentals.
 - On the v13 development sample, net Sharpe was **−0.141** for exact neutrality and **−0.652** for soft factor penalties (gross Sharpe **−0.354**). See the [source evaluation CSV](reports/stat_arb_v13_soft/evaluation.csv).
 - The corrected incremental cost gate admitted **zero trades**. v13 was rejected. v14 awaits point-in-time fundamental data.
 
+## Research Figure
+
+![The S3 development decision records compare incremental expected alpha with the recorded cost-and-risk gate. None of the 201 records cleared the admission threshold.](figures/research.svg)
+
+The S3 development decision records compare incremental expected alpha with the recorded cost-and-risk gate. None of the 201 records cleared the admission threshold.
+
+Regenerate from the repository root with `python -m pip install matplotlib==3.11.2` and `python plot_research.py`.
+
 ## Research Question
 
 Can factor constraints and an incremental trading-cost gate rescue a relative-value strategy?
