@@ -4,6 +4,11 @@
 
 v13 was rejected and v14 is blocked pending point-in-time fundamentals.
 
+## Key Findings
+
+- On the v13 development sample, net Sharpe was **−0.141** for exact neutrality and **−0.354** for soft factor penalties.
+- The corrected incremental cost gate admitted **zero trades**. v13 was rejected. v14 awaits point-in-time fundamental data.
+
 ## Research Question
 
 Can factor constraints and an incremental trading-cost gate rescue a relative-value strategy?
