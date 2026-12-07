@@ -1,5 +1,55 @@
 # Stat-Arb v13/v14 — Failure Diagnosis and Data-Gated Research
 
+## Executive Summary
+
+v13 was rejected and v14 is blocked pending point-in-time fundamentals.
+
+## Research Question
+
+Can factor constraints and an incremental trading-cost gate rescue a relative-value strategy?
+
+## Mathematical Framework
+
+The gate compares expected return on the change in weights with incremental round-trip costs and increased risk.
+
+## Data & Assumptions
+
+Historical development data inform v13. v14 requires point-in-time fundamental observations.
+
+## Model Architecture
+
+Kalman relative-value signals feed factor-aware portfolio construction and then cost admission.
+
+## Experimental Design
+
+Compare exact neutrality, soft factor penalties and an incremental cost gate.
+
+## Results
+
+Net development Sharpe was −0.141 for exact neutrality and −0.354 for soft penalties. The incremental gate admitted zero trades.
+
+## Validation
+
+The development comparison checks feasibility after modeled costs. v14 data gating precedes any backtest.
+
+## Failure Analysis
+
+Neither tested portfolio restored positive after-cost development performance. The corrected cost gate found no admissible trades.
+
+## Reproducibility
+
+See [Reproduce](#reproduce) for the existing commands and inputs.
+
+## Limitations
+
+The v13 evidence is historical development. No v14 performance estimate is available.
+
+## Research Status
+
+**Rejected and data-gated.** v13 rejected; v14 awaits required data.
+
+## Detailed Research Notes
+
 This repository is deliberately not a “profitable strategy” showcase. It documents two valuable
 research outcomes:
 
@@ -8,7 +58,7 @@ research outcomes:
 2. **v14 Fundamental:** a point-in-time fundamental-surprise plus residual-momentum design that
    refuses to backtest without the required historical information set.
 
-## v13 conclusion: rejected
+### v13 conclusion: rejected
 
 The cost gate compares incremental expected return
 `alpha @ (new_weights - old_weights)` with incremental round-trip cost and increased risk. It does
@@ -24,7 +74,7 @@ not repeatedly credit the expected return of positions already held.
 The correct recorded outcome is `V13_SOFT_PENALTY_REJECTED`. The implementation fix did not turn a
 failed strategy into a profitable one.
 
-## v14 conclusion: blocked before backtest
+### v14 conclusion: blocked before backtest
 
 v14 defines a 50/50 point-in-time fundamental-change and industry-residual-momentum signal with
 industry-neutral top/bottom quintiles. The evaluator fails closed because the repository does not
@@ -36,7 +86,7 @@ contain all three required inputs:
 
 Current status: `V14_BLOCKED_DATA_GATE`. No return or profitability number was manufactured.
 
-## Repository contents
+### Repository contents
 
 - `backtest/soft_factor.py` — soft factor penalty and corrected incremental admission gate.
 - `scripts/evaluate_stat_arb_v13_soft.py` — v13 ablation evaluator.
@@ -48,7 +98,7 @@ Current status: `V14_BLOCKED_DATA_GATE`. No return or profitability number was m
 - `reports/` — complete v13 result and v14 blocked-data record.
 - `tests/` — incremental-gate, amendment and industry-tail tests.
 
-## Reproduce
+### Reproduce
 
 ```bash
 python -m venv .venv
