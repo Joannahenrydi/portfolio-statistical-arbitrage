@@ -4,7 +4,7 @@
 
 On development data, moving from exact neutrality to soft penalties reduced gross Sharpe from **0.283 to −0.354** and net Sharpe from **−0.141 to −0.652**. The weaker result was already visible before costs.
 
-**Decision** — Reject v13. A separate incremental cost and risk screen admitted **0 of 201** decisions. The v14 study requires point-in-time fundamentals.
+**Decision** — Reject v13. A separate incremental cost and risk screen admitted **0 of 201** decisions. The [v14 input audit](reports/equity_v14/coverage/README.md) found a median of **384 stocks with both scores** across 84 snapshots. Historical borrow and data reconciliation remain open.
 
 [Evaluation data](reports/stat_arb_v13_soft/evaluation.csv) · [Reproduce the study](#reproduce) · [Research portfolio](https://github.com/Joannahenrydi)
 
@@ -65,13 +65,14 @@ Current status: `V14_BLOCKED_DATA_GATE`. No return or profitability number was m
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e '.[dev]'
+pip install -e '.[dev,data]'
 pytest
 python -m scripts.evaluate_stat_arb_v13_soft \
   --source /path/to/etf_daily.csv \
   --output reports/stat_arb_v13_soft
 python -m scripts.evaluate_equity_v14 \
-  --source /path/to/processed_data \
+  --price-source /path/to/prices \
+  --processed /path/to/processed_data \
   --output reports/equity_v14
 ```
 

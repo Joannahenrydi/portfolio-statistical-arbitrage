@@ -30,16 +30,30 @@ def inspect_data_gate(price_source: Path, processed: Path) -> dict:
             frame = pd.read_parquet(path)
             missing = sorted(columns - set(frame.columns))
             schemas[filename] = {"rows": len(frame), "missing_columns": missing}
-            checks[f"schema_{filename}"] = not missing
+            checks[f"schema_{filename}"] = not missing and not frame.empty
     accepted_exact = False
     amendment_history = False
     if (processed / "fundamental_events.parquet").exists():
         events = pd.read_parquet(processed / "fundamental_events.parquet")
-        accepted = pd.to_datetime(events.get("accepted_at"), utc=True, errors="coerce")
-        accepted_exact = bool(accepted.notna().all() and (accepted.dt.hour.ne(0) | accepted.dt.minute.ne(0)).any())
+        accepted = pd.to_datetime(events.get("accepted_at", pd.Series(dtype=str)), utc=True, errors="coerce")
+        accepted_exact = bool(len(accepted) and accepted.notna().all() and accepted.ne(accepted.dt.normalize()).all())
         amendment_history = bool(events.get("is_amendment", pd.Series(dtype=bool)).fillna(False).any())
     checks["exact_acceptance_timestamp"] = accepted_exact
     checks["amendment_history_present"] = amendment_history
+    if all(checks.values()):
+        members = pd.read_parquet(processed / "sp500_membership_daily.parquet")
+        borrow = pd.read_parquet(processed / "borrow_cost_daily.parquet")
+        keys = ["date", "symbol"]
+        checks["entity_unique"] = not members.duplicated(["date", "entity_id"]).any()
+        checks["membership_complete"] = not members[["date","entity_id","symbol","sector"]].isna().any().any()
+        checks["unique_keys"] = not any(x.duplicated(keys).any() for x in [members, borrow])
+        checks["locates"] = (pd.api.types.is_bool_dtype(borrow.available)
+                              and not borrow.available.isna().any())
+        fees = pd.to_numeric(borrow.borrow_annual, errors="coerce")
+        checks["fees"] = bool((fees.ge(0) & fees.lt(float("inf"))).all())
+        checks["coverage"] = bool(pd.MultiIndex.from_frame(members[keys]).isin(
+            pd.MultiIndex.from_frame(borrow[keys])).all())
+        checks["accessions"] = not events.accession_id.isna().any() and events.accession_id.is_unique
     passed = bool(all(checks.values()))
     return {
         "status": "V14_DATA_READY" if passed else "V14_BLOCKED_DATA_GATE",

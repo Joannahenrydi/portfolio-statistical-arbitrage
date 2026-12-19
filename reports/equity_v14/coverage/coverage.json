@@ -1,0 +1,23 @@
+{
+  "filings": 22725,
+  "normalized": 22186,
+  "amendments": 99,
+  "original_amendments": 199,
+  "complete": 13770,
+  "sessions": 1761,
+  "missing_sessions": 0,
+  "member_days": 873480,
+  "missing_sector": 1092,
+  "matched_price_days": 852673,
+  "snapshots": 84,
+  "medians": {
+    "members": 497.0,
+    "prices": 486.0,
+    "fundamental": 412.0,
+    "momentum": 472.5,
+    "blend": 384.0
+  },
+  "borrow_verified": false,
+  "orders_allowed": false,
+  "status": "BLOCKED"
+}
