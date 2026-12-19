@@ -1,5 +1,10 @@
 # Equity statistical arbitrage | Testing factor constraints
 
+## [Can machine learning improve the ranking?](reports/ml_study/README.md)
+
+Five estimators were refitted across 35 historical decision dates. XGBoost led on mean rank IC, but its improvement was concentrated in 2022 and uncertain after paired testing.
+
+## Factor constraints
 **Can softer factor limits improve Kalman relative-value trades after costs?**
 
 On development data, moving from exact neutrality to soft penalties reduced gross Sharpe from **0.283 to −0.354** and net Sharpe from **−0.141 to −0.652**. The weaker result was already visible before costs.
