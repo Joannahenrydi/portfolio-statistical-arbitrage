@@ -1,5 +1,7 @@
 # Equity statistical arbitrage | Testing factor constraints
 
+The [fundamental alpha and machine learning study](https://github.com/Joannahenrydi/fundamental-alpha-ml) now has its own repository, tests and releases. The original files remain here for reproducibility.
+
 ## [Can machine learning improve the ranking?](reports/ml_study/README.md)
 
 Five estimators were refitted across 35 historical decision dates. XGBoost led on mean rank IC, but its improvement was concentrated in 2022 and uncertain after paired testing.
