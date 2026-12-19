@@ -1,0 +1,9 @@
+# Study B | Cross-sectional predictability, before label construction
+
+Separate observational study using the archived b1d90b0 coverage scores. No portfolio, trade, cost, borrow, deployment or independent test claims. The v14 trading protocol stays blocked. No parameter fitting. Use only the coverage-reviewed 2018–2021 reference and 2022–2024 development windows. Exclude 2025 onward.
+
+Primary endpoint: mean development sector-adjusted rank IC of the fixed 50/50 score at 21 sessions. Test against zero, two-sided 5%, normal Bartlett HAC with three snapshot lags. Report descriptive 95% intervals and unannualized mean IC / sample SD. Other comparisons are exploratory. Report the paired IC difference versus each component on identical rows. No retuning.
+
+Use each archived 21-session snapshot with both signals and a strictly prior New York acceptance date. Measure adjusted close from t+1 to t+1+h for h = 1, 5, 10, 21, 42, 63 exchange sessions. Exclude labels crossing window boundaries. Keep index exits if a single dated entity/symbol mapping spans the interval (exclusive valid_to) and endpoint prices exist. Do not impute missing outcomes. Report coverage and original blend-tail missingness. Sector is a proxy. Stale filings and incomplete delisting data limit interpretation.
+
+Require at least ten labeled names per sector and 50 across at least three sectors per snapshot. Report pooled Spearman and the Pearson correlation of within-sector percentile ranks centered by sector for both score and return. Compute equal-sector average raw forward returns by within-sector score quintile (average percentile ranks, rounded up to fifths). Require all five buckets per contributing sector. Report Q5 minus Q1 as a diagnostic outcome difference. Report annual and leave-one-year-out stability at 21 sessions. All aggregate returns are arithmetic and unannualized.
