@@ -1,65 +1,14 @@
-# Stat-Arb v13/v14 — Failure Diagnosis and Data-Gated Research
+# Equity statistical arbitrage | Testing factor constraints
 
-## Executive Summary
+**Can softer factor limits improve Kalman relative-value trades after costs?**
 
-v13 was rejected and v14 is blocked pending point-in-time fundamentals.
+On development data, moving from exact neutrality to soft penalties reduced gross Sharpe from **0.283 to −0.354** and net Sharpe from **−0.141 to −0.652**. The weaker result was already visible before costs.
 
-## Key Findings
+**Decision** — Reject v13. A separate incremental cost and risk screen admitted **0 of 201** decisions. The v14 study requires point-in-time fundamentals.
 
-- On the v13 development sample, net Sharpe was **−0.141** for exact neutrality and **−0.652** for soft factor penalties (gross Sharpe **−0.354**). See the [source evaluation CSV](reports/stat_arb_v13_soft/evaluation.csv).
-- The corrected incremental cost gate admitted **zero trades**. v13 was rejected. v14 awaits point-in-time fundamental data.
+[Evaluation data](reports/stat_arb_v13_soft/evaluation.csv) · [Reproduce the study](#reproduce) · [Research portfolio](https://github.com/Joannahenrydi)
 
-## Research Figure
-
-![The S3 development decision records compare incremental expected alpha with the recorded cost-and-risk gate. None of the 201 records cleared the admission threshold.](figures/research.svg)
-
-The S3 development decision records compare incremental expected alpha with the recorded cost-and-risk gate. None of the 201 records cleared the admission threshold.
-
-Regenerate from the repository root with `python -m pip install matplotlib==3.11.2` and `python plot_research.py`.
-
-## Research Question
-
-Can factor constraints and an incremental trading-cost gate rescue a relative-value strategy?
-
-## Mathematical Framework
-
-The gate compares expected return on the change in weights with incremental round-trip costs and increased risk.
-
-## Data & Assumptions
-
-Historical development data inform v13. v14 requires point-in-time fundamental observations.
-
-## Model Architecture
-
-Kalman relative-value signals feed factor-aware portfolio construction and then cost admission.
-
-## Experimental Design
-
-Compare exact neutrality, soft factor penalties and an incremental cost gate.
-
-## Results
-
-Net development Sharpe was −0.141 for exact neutrality and −0.652 for soft penalties (gross Sharpe −0.354). The incremental gate admitted zero trades.
-
-## Validation
-
-The development comparison checks feasibility after modeled costs. v14 data gating precedes any backtest.
-
-## Failure Analysis
-
-Neither tested portfolio restored positive after-cost development performance. The corrected cost gate found no admissible trades.
-
-## Reproducibility
-
-See [Reproduce](#reproduce) for the existing commands and inputs.
-
-## Limitations
-
-The v13 evidence is historical development. No v14 performance estimate is available.
-
-## Research Status
-
-**Rejected and data-gated.** v13 rejected; v14 awaits required data.
+![Incremental expected alpha versus the admission threshold](figures/research.svg)
 
 ## Detailed Research Notes
 
@@ -128,3 +77,7 @@ python -m scripts.evaluate_equity_v14 \
 
 This project demonstrates research governance, cost-aware portfolio construction and the ability
 to reject unsupported strategies. Historical backtests are not a guarantee of future performance.
+
+### Figure generation
+
+Regenerate from the repository root with `python -m pip install matplotlib==3.11.2` and `python plot_research.py`.
