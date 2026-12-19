@@ -1,0 +1,8 @@
+# Study C | Prediction protocol before model fitting
+
+Question: can learning the relation between the two existing scores and next-month outcomes improve on the fixed blend? The development labels were examined in Study B. This is retrospective model comparison. The trading gate remains closed.
+
+- Reuse the same two inputs, calendar, sector groups, minimum breadth and adjusted close labels from t+1 through t+22. No added features. Use 2018–2021 for initial training. At each 2022–2024 decision date refit on all earlier complete snapshots whose label ends strictly before that date. No windows crossing the 2021 or 2024 boundary. No tuning or shuffled folds.
+- Fit sector-centered percentile return ranks. Compare the frozen blend to standardized Ridge (alpha 100), standardized Elastic Net (alpha 0.001, L1 share 0.5), 80-tree random forest (depth 4, minimum leaf 100), LightGBM and XGBoost (40 rounds, depth 3, learning rate 0.05, squared loss, minimum leaf size or Hessian 100). Seed 2026. No winner refit.
+- Primary comparison: paired sector-centered rank IC change versus the frozen blend. Bartlett HAC lag 3, two-sided normal p-values with Holm adjustment over four comparisons at 5%. Require a positive significant change and positive mean IC to consider further independent study.
+- Report per-year IC, unannualized ICIR and descriptive sector-wise permutation importance (five repeats per feature). Form equal-sector top and bottom fifths before checking future label availability. Report missing labels and hypothetical spread sensitivity to full round trips at 0/5/10/20 bp per side per leg. No borrow, capacity or executable P&L claims. No new prospective observations.
