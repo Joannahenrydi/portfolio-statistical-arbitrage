@@ -10,6 +10,10 @@ On development data, moving from exact neutrality to soft penalties reduced gros
 
 ![Incremental expected alpha versus the admission threshold](figures/research.svg)
 
+## [Do fundamentals improve stock rankings?](reports/predictability_b/README.md)
+
+The separate predictability study found a 21-session sector-adjusted rank IC of **−0.0040** for the fixed blend across 35 development dates (95% interval −0.0385 to +0.0306). No trading backtest was run.
+
 ## Detailed Research Notes
 
 This repository is deliberately not a “profitable strategy” showcase. It documents two valuable
