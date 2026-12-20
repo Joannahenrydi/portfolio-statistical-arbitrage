@@ -1,0 +1,19 @@
+{
+  "project": "portfolio-statistical-arbitrage",
+  "source": "https://github.com/Joannahenrydi/portfolio-stat-arb-strategy/tree/fdacfc957edbf85d37cad7cc6539aec0ce15cef1",
+  "ledger": "v7_R01_daily.csv",
+  "original": "reports/equity_v7/R01_daily.csv",
+  "parent": "a1df0162ab34d25bea2d23891cb4458a6d24ba7f",
+  "benchmark": "zero",
+  "bil_source": "c79cebcde5ab5f5a8190802d32f4b89f2a4fa7e0",
+  "start": 2018,
+  "validation": 2023,
+  "last": 2024,
+  "hashes": {
+    "v7_R01_daily.csv": "1a4d95e568134104e753b0878589a2b3dbe5b21b6266f664359ab2d035974158",
+    "context.csv": "eeb7dfce575a160771ed7d44266ad36de25b23bf210f671ba35253fa344312cc",
+    "v7_candidate_selection.csv": "54b13f3ffce6187d89366a5270ad6c9ba1d4dfbe48c0ffdc6c2ec03c95023df2",
+    "v7_signal_decay.csv": "7634564fcec9dd2f80bf11cdc14fa17aa2d1942cf99a32159e953e02c8a2a957",
+    "v7_REPORT.md": "06f881cef8d06483e15c52e9def9014345cd5bb05b0ad3d0e6d7012c140961a2"
+  }
+}

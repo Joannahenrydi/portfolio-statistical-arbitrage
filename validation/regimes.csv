@@ -1,0 +1,3 @@
+prior_SP500_move,n,mean_net_bp,mean_active_bp,annual_vol
+negative,222,0.05046253205,0.05046253205,0.01210512476
+nonnegative,280,-0.7996161335,-0.7996161335,0.01357467732

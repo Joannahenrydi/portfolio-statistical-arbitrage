@@ -1,5 +1,7 @@
 # Equity statistical arbitrage | Testing factor constraints
 
+**[Validation audit · Equity residual reversal R01](validation/README.md)** — Reused validation Sharpe -0.824 (95% block interval -2.024 to 0.493). No independent OOS observation is claimed.
+
 The [fundamental alpha and machine learning study](https://github.com/Joannahenrydi/fundamental-alpha-ml) now has its own repository, tests and releases. The original files remain here for reproducibility.
 
 ## [Can machine learning improve the ranking?](reports/ml_study/README.md)
